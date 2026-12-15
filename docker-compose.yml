@@ -1,0 +1,9 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+    # به بات وقت می‌دیم قبل از خاموش شدن همه‌ی ذخیره‌ها رو بنویسه
+    stop_grace_period: 20s

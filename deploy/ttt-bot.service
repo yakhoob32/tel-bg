@@ -1,0 +1,20 @@
+[Unit]
+Description=Telegram games bot (ttt_bot)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=bot
+WorkingDirectory=/opt/ttt_bot
+ExecStart=/opt/ttt_bot/.venv/bin/python main.py
+Restart=always
+RestartSec=5
+# به بات وقت می‌دیم قبل از خاموش شدن صف ذخیره‌سازی رو کامل بنویسه
+TimeoutStopSec=20
+# امنیت
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
